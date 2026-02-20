@@ -1,0 +1,167 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #b8e4ff;
+  overflow-x: hidden;
+}
+
+.sidebar {
+  width: 160px;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F7FF 45%, #ffffff 100%);
+  height: 100vh;
+  position: fixed;
+  padding: 15px;
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.main { margin-left: 180px; padding: 20px; }
+
+.header-box { display:flex; justify-content:center; gap:15px; align-items:center; }
+.logo { width:60px; height:60px; }
+.header-box h1 { font-size:42px; font-weight:bold; color:#d62929; }
+
+.content-box {
+  background:white;
+  width:55%;
+  min-height:280px;
+  margin:auto;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+h2 { font-size:28px; color:#d62929; }
+
+.form-row {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:20px;
+}
+
+.preview-small {
+  width:260px;
+  height:160px;
+  border-radius:10px;
+  border:2px solid #ddd;
+  margin-top:20px;
+  object-fit:cover;
+}
+
+.action-btn {
+  background:#d62929;
+  border:none;
+  padding:12px 20px;
+  color:white;
+  margin-top:12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+/* ======== COMPARE SECTION ======== */
+.compare-container {
+  width:80%;
+  margin:40px auto 0 auto;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+}
+
+.media-wrapper {
+  width:100%;
+  max-width:1200px;
+  aspect-ratio:16/9;
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  background:#000;
+  box-shadow:0 0 18px rgba(0,0,0,0.25);
+}
+
+.compare-media {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+#afterImg { clip-path: inset(0 0 0 50%); }
+
+.slider-range {
+  width:100%;
+  max-width:1200px;
+  margin-top:15px;
+}
+
+/* ======== PROGRESS BAR ======== */
+.progress-bar {
+  width:45%;
+  height:10px;
+  background:#ddd;
+  border-radius:6px;
+  margin:15px auto;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:#d62929;
+  border-radius:6px;
+  transition:0.2s;
+}
+
+/* ======== FULLSCREEN VIEW + ZOOM ======== */
+.fs-container {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.fs-wrapper {
+  width: 100vw;
+  height: 90vh;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+}
+
+.fs-wrapper:active {
+  cursor: grabbing;
+}
+
+.fs-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.1s ease-out;
+}
+
+.fs-range {
+  width: 95vw;
+  margin-top: 15px;
+}

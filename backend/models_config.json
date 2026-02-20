@@ -1,0 +1,44 @@
+{
+  "realesrgan": {
+    "type": "realesrgan",
+    "script": "Real-ESRGAN-master/inference_realesrgan.py",
+    "weights": "Real-ESRGAN-master/weights/RealESRGAN_x4plus.pth",
+    "args": ["-n", "RealESRGAN_x4plus", "--outscale", "4"]
+  },
+  "bsrgan": {
+    "type": "bsrgan",
+    "script": "BSRGAN/test_bsrgan.py",
+    "weights": "models/BSRGAN/BSRGAN.pth",
+    "args": []
+  },
+  "swinir": {
+    "type": "swinir",
+    "script": "SwinIR/main_test_swinir.py",
+    "weights": "models/SwinIR/001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth",
+    "args": ["--task", "real_sr", "--scale", "4"]
+  },
+  "restormer": {
+    "type": "restormer",
+    "script": "Restormer/demo.py",
+    "weights": "models/Restormer/deraining.pth",
+    "args": []
+  },
+  "gfpgan": {
+    "type": "gfpgan",
+    "script": "gfpgan/inference_gfpgan.py",
+    "weights": "models/GFPGAN/GFPGANv1.4 (1).pth",
+    "args": []
+  },
+  "codeformer": {
+    "type": "codeformer",
+    "script": "CodeFormer/inference_codeformer.py",
+    "weights": "models/codeformer.pth",
+    "args": []
+  },
+  "rife": {
+    "type": "rife",
+    "script": "ECCV2022-RIFE/inference_video.py",
+    "weights": "models/RIFE/flownet.pkl",
+    "args": []
+  }
+}

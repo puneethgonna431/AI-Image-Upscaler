@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Upscale</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Menu</h3>
+  <button class="menu-btn" id="openVideo">Video Upscale</button>
+  <button class="menu-btn" id="openImage">Image Upscale</button>
+</div>
+
+<div class="main">
+
+  <div class="header-box">
+    <img src="/static/logo.png" class="logo">
+    <h1>AI Upscale</h1>
+  </div>
+
+  <div class="content-box">
+
+    <section id="imageSection">
+      <h2>Image Upscale</h2>
+
+      <label>Select Image File:</label>
+      <input type="file" id="imageFile" accept="image/*">
+
+      <img id="previewImg" class="preview-small" style="display:none;">
+
+      <div class="form-row">
+        <label>Model:</label>
+        <select id="imageModel">
+          <option value="realesrgan">realesrgan</option>
+          <option value="swinir">swinir</option>
+          <option value="bsrgan">bsrgan</option>
+          <option value="restormer">restormer</option>
+        </select>
+
+        <label><input type="checkbox" id="imageFace"> Face Enhance</label>
+        <label><input type="checkbox" id="imageHighDetail"> High Detail Face (CodeFormer)</label>
+        <label><input type="checkbox" id="imageDenoise"> Denoise</label>
+
+        <label>Scale:</label>
+        <select id="imageScale">
+          <option value="2">2x</option>
+          <option value="4" selected>4x</option>
+        </select>
+      </div>
+
+      <button onclick="upscaleImage()" class="action-btn">Upscale Image</button>
+      <button id="downloadImageBtn" class="action-btn" style="display:none;">Download</button>
+      <button id="fullscreenBtn" class="action-btn" style="display:none;">Fullscreen</button>
+
+      <div id="progressBar" class="progress-bar" style="display:none;">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <div id="compareContainer" class="compare-container" style="display:none;">
+    <div class="media-wrapper" id="imageBox">
+      <img id="beforeImg" class="compare-media">
+      <img id="afterImg" class="compare-media">
+    </div>
+    <input type="range" id="slider" min="0" max="100" value="50" class="slider-range">
+  </div>
+
+</div>
+
+<script src="/static/script.js?v=20"></script>
+</body>
+</html>
+                           
